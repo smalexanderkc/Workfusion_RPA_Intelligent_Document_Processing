@@ -1,0 +1,3 @@
+This project demonstrates an intelligent document processing workflow built using WorkFusion RPA, where unstructured documents are ingested, key fields (tags) are extracted using OCR & machine learning, and those outputs are used to classify and route documents through automated or manual paths. 
+
+I worked on the integration layer, using the extracted tags to drive classification and decision logic and triggering downstream actions such as automated email notifications and routing. The focus was on connecting model outputs to real business workflows, ensuring that extracted data could be operationalized into actionable decisions rather than remaining as standalone predictions.

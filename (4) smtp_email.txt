@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://web-harvest.sourceforge.net/schema/1.0/config" scriptlang="groovy">
+  
+<var-def name="doc_pdf">
+<template>${original_document_url}</template>
+</var-def>
+
+ <var-def name="email_var">
+   <![CDATA[
+This is a test. RPA has extracted the below information from documents scanned for bankruptcies.<br>	
+<p><b><i>Bankruptcy Type:</i></b>		RPLC_mt_bankruptcy_type
+<p><b><i>Correspondence Type:</i></b>	RPLC_mt_correspondence_type
+<p><b><i>Case Number:</i></b>			RPLC_mt_case_number
+<p><b><i>Name:</i></b>					RPLC_mt_debtor_name
+
+]]>
+</var-def>
+  
+<script><![CDATA[
+
+email_text = email_var.toString().replace("RPLC_mt_bankruptcy_type", mt_bankruptcy_type.toString())
+email_text = email_text.replace("RPLC_mt_correspondence_type", mt_correspondence_type.toString())
+email_text = email_text.replace("RPLC_mt_case_number", mt_case_number.toString())
+email_text = email_text.replace("RPLC_mt_debtor_name", mt_debtor_name.toString())
+
+subject_text = mt_bankruptcy_type.toString() + ", " + mt_correspondence_type.toString() + ", " + mt_case_number.toString() + ", " + mt_debtor_name.toString()
+  ]]></script>
+
+<mail 	from="cab_crd@evergy.com"
+		smtp-host="smtprelay.evergy.com"
+		smtp-port="25"
+		to="shawn.alexander@evergy.com"
+		type="html"
+		subject="RPA Bnkptcy: ${subject_text}"
+>
+
+<script return="email_text"/>
+         
+ <![CDATA[<p><br><i>This is an automated email, sent by an Evergy RPA Autobot. Please do not reply.</i>]]>
+  
+<mail-attach name="Original_File.pdf" mimetype="application/pdf">
+<http url="${doc_pdf}"/> 
+</mail-attach>
+</mail>
+<export include-original-data="true">
+<single-column name="doc_pdf" value="${original_document_url}"></single-column>
+</export>
+</config> 
